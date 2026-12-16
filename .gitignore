@@ -1,0 +1,19 @@
+# Compiled binaries
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Assembly listings
+*.lst
+
+# Debug files
+*.pdb
+
+# Backup files
+*.bak
+
+# Windows files
+Thumbs.db
+desktop.ini
