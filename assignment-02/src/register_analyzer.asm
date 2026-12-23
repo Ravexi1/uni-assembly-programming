@@ -57,6 +57,20 @@ main:
     mov rcx, 3
     mov rax, [rbx + rcx*8 + 8]
     mov [fifth_element], rax
+    ; 3A
+    mov rax, 25
+    sub rax, 25
+    nop
+
+    ; 3B and 3C
+    mov ax, 3
+    sub ax, 5
+    nop
+
+    ; 3D
+    mov al, 127
+    add al, 1
+    nop
         
     pop rbx
     xor rax, rax
