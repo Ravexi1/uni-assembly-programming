@@ -7,6 +7,8 @@ section .data
     
     numbers dq 10, 20, 30, 40, 50
     
+    bit_a db 0x3C ; 00111100
+    bit_b db 0x0F ; 00001111
 section .bss
     direct_result   resq 1
     indirect_result resq 1
@@ -14,6 +16,11 @@ section .bss
     second_element  resq 1
     third_element   resq 1
     fifth_element   resq 1
+    
+    and_result resb 1
+    or_result  resb 1
+    xor_result resb 1
+    not_result resb 1
 
 section .text
 global main
@@ -71,6 +78,26 @@ main:
     mov al, 127
     add al, 1
     nop
+    
+    ; 4A
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_result], al
+
+    ; 4B
+    mov al, [bit_a]
+    or al, [bit_b]
+    mov [or_result], al
+
+    ; 4C
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_result], al
+
+    ; 4D
+    mov al, [bit_a]
+    not al
+    mov [not_result], al
         
     pop rbx
     xor rax, rax
